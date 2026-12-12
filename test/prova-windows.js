@@ -8,7 +8,7 @@ const casi = [
   ['documento', 'preventivo.docx', () => !!document.querySelector('.docx-page img')],
   ['vecchio-doc', 'lettera.doc', () => document.body.innerText.includes('Preventivo')],
   ['openoffice', 'lettera.odt', () => document.body.innerText.includes('Preventivo')],
-  ['foglio', 'ordine.xlsx', () => !!window.__api && window.__api.getActiveWorkbook().getActiveSheet().getRange('E6').getDisplayValue() === '214,00 €'],
+  ['foglio', 'ordine.xlsx', () => window.__api?.getActiveWorkbook()?.getActiveSheet()?.getRange('E6').getDisplayValue() === '214,00 €'],
 ];
 (async () => {
   for (const [nome, file, pronto] of casi) {
