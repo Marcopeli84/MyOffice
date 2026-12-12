@@ -1,0 +1,77 @@
+name: Pubblica versione
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pubblica-versione
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versione
+        id: v
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "nuova=no" >> "$GITHUB_OUTPUT"; else echo "nuova=si" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.nuova == 'si'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.v.outputs.nuova == 'si'
+        run: npm ci
+      - if: steps.v.outputs.nuova == 'si'
+        name: NSIS
+        shell: pwsh
+        run: |
+          $d = "${env:ProgramFiles(x86)}\NSIS"
+          if (-not (Test-Path "$d\makensis.exe")) { choco install nsis -y --no-progress }
+          Add-Content $env:GITHUB_PATH $d
+      - if: steps.v.outputs.nuova == 'si'
+        name: Motore di conversione (LibreOffice ridotto)
+        shell: pwsh
+        run: |
+          choco install libreoffice-fresh -y --no-progress
+          $src = "$env:ProgramFiles\LibreOffice"
+          if (-not (Test-Path "$src\program\soffice.exe")) { throw 'LibreOffice non installato' }
+          robocopy $src convertitore /E /NFL /NDL /NJH /NJS /XD help readmes sdk gallery template wizards extensions autocorr wordbook autotext | Out-Null
+          if ($LASTEXITCODE -ge 8) { throw 'Copia non riuscita' }
+          Get-ChildItem convertitore\share\config -Filter 'images_*' | Remove-Item -Force
+          "{0:N0} MB" -f ((Get-ChildItem convertitore -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+          exit 0
+      - if: steps.v.outputs.nuova == 'si'
+        name: Costruisci
+        run: |
+          npm run build
+          npm run dist
+      - if: steps.v.outputs.nuova == 'si'
+        name: Installa e prova
+        shell: pwsh
+        run: |
+          Start-Process dist\MyOffice-Installa.exe -ArgumentList '/S' -Wait
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\MyOffice\MyOffice.exe")) { throw 'Installazione non riuscita' }
+          foreach ($e in 'docx','doc','odt','rtf','xlsx','xlsm','xls','ods','csv') {
+            if (-not (Test-Path "HKCU:\Software\Classes\MyOffice.$e\shell\open\command")) { throw "Manca l'associazione .$e" }
+          }
+          choco uninstall libreoffice-fresh -y --no-progress
+          node test/prova-windows.js
+      - if: always() && steps.v.outputs.nuova == 'si'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prova-windows
+          path: prova/
+          if-no-files-found: ignore
+      - if: steps.v.outputs.nuova == 'si'
+        name: Crea la release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.v.outputs.v }}" dist/MyOffice-Installa.exe --title "MyOffice ${{ steps.v.outputs.v }}" --notes-file NOVITA.md --target "$GITHUB_SHA"

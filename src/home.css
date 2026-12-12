@@ -1,0 +1,5 @@
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f4f6f6;color:#1c2526}
+main{padding:40px}h1{margin:0;color:#155e63;font-size:34px}p{margin:8px 0 24px;font-size:16px}
+.cards{display:flex;flex-direction:column;gap:12px}
+button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:18px 20px;border:1px solid #cfd6d6;border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+button:hover{border-color:#155e63;background:#eef5f5}b{font-size:18px}span{font-size:13px;color:#4d595a}

@@ -1,0 +1,52 @@
+{
+  "name": "myoffice",
+  "version": "0.1.0",
+  "description": "Scrittura e fogli di calcolo",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "node build.mjs home docs sheets",
+    "dist": "node prepara.js && electron-builder --win dir --x64 && makensis -V2 installer/myoffice.nsi"
+  },
+  "author": "Giovannini Arredamenti",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.0",
+    "@docx-editor.dev/core": "~2.44.0",
+    "@docx-editor.dev/fonts": "^2.44.0",
+    "@docx-editor.dev/react": "^2.44.0",
+    "@univerjs/preset-sheets-core": "^1.6.3",
+    "@univerjs/preset-sheets-find-replace": "^1.6.3",
+    "@univerjs/preset-sheets-sort": "^1.6.3",
+    "@univerjs/presets": "^1.6.3",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "fflate": "^0.8.3"
+  },
+  "productName": "MyOffice",
+  "build": {
+    "appId": "it.giovanniniarredamenti.myoffice",
+    "productName": "MyOffice",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/converti.js",
+      "src/icon.png",
+      "src/out/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "src/icon.ico",
+      "target": "dir"
+    }
+  }
+}

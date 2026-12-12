@@ -1,0 +1,36 @@
+html,body,#root{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
+.doc-app,.sheet-app{display:flex;flex-direction:column;height:100%}
+.topbar{display:flex;gap:4px;align-items:center;background:#155e63;color:#fff;padding:6px 10px;flex:none;flex-wrap:wrap}
+.topbar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:5px;padding:5px 12px;font:13px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.topbar button:hover{background:rgba(255,255,255,.15)}
+.topbar .grow{flex:1}
+.topbar .fname{font-size:13px;font-weight:600}
+.editor-host{flex:1;min-height:0;display:flex;flex-direction:column}
+.editor-host>*{flex:1;min-height:0}
+#print-root{position:fixed;left:-100000px;top:0}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;margin:0}
+  body>*:not(#print-root){display:none!important}
+  #print-root{position:static;display:block}
+  #print-root .print-wrap,#print-root .docx-pages{display:block!important;position:static!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important}
+  #print-root .docx-page{position:relative!important;left:0!important;top:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;overflow:hidden;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #print-root .docx-page:last-child{break-after:auto}
+}
+#print-root table,#print-dialog .paper table{border-collapse:collapse;table-layout:fixed}
+#print-root td,#print-dialog .paper td{padding:1px 3px;overflow:hidden;line-height:1.15;box-sizing:border-box}
+table.grid td{border:1px solid #b8bfc0}
+#print-root section+section{break-before:page}
+#print-root tr{break-inside:avoid}
+#print-root *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#print-dialog{position:fixed;inset:0;z-index:10000;display:flex;background:#dfe4e4}
+#print-dialog .opts{width:260px;flex:none;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto;font-size:14px}
+#print-dialog h2{margin:0;color:#155e63}
+#print-dialog label{display:flex;flex-direction:column;gap:4px}
+#print-dialog label.chk{flex-direction:row;align-items:center}
+#print-dialog select,#print-dialog button{font:14px "Segoe UI",system-ui,sans-serif;padding:7px}
+#print-dialog .btns{display:flex;flex-direction:column;gap:8px}
+#print-dialog button.main{background:#155e63;color:#fff;border:0;border-radius:5px}
+#print-dialog .prev{flex:1;overflow:auto;padding:24px}
+#print-dialog .paper{background:#fff;box-shadow:0 1px 6px #0003;box-sizing:border-box;margin:0 auto;color:#000}
+.sizebox{display:flex;gap:12px;align-items:center;margin-left:16px;font-size:13px}
+.sizebox input:not([type=checkbox]){width:56px;border:0;border-radius:4px;padding:4px 6px;font:13px "Segoe UI",system-ui,sans-serif}

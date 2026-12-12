@@ -1,0 +1,37 @@
+MyOffice 0.1 - Giovannini Arredamenti
+
+INSTALLAZIONE
+1. Doppio clic su MyOffice-Installa.exe
+2. Se Windows mostra "PC protetto": clic su "Ulteriori informazioni" > "Esegui comunque"
+   (succede perché il programma non ha una firma a pagamento).
+3. Alla fine trovi l'icona MyOffice sul desktop.
+
+APP PREDEFINITA
+Impostazioni di Windows > App > App predefinite > MyOffice,
+poi scegli le estensioni: .docx .doc .odt .rtf .xlsx .xlsm .xls .ods .csv
+Oppure: tasto destro su un file > Apri con > Scegli un'altra app > MyOffice > Sempre.
+
+SCRITTURA
+- Margini, orientamento e formato: menu File > Imposta pagina (foglio A4 già impostato)
+- Immagini: clic sull'immagine e trascina i quadratini, oppure scrivi larghezza
+  e altezza in cm nei campi che compaiono nella barra in alto (poi Invio)
+- Tabulazioni: menu Formato > Paragrafo (posizione in cm; sinistra, centro, destra,
+  decimale). Colonne delle tabelle: trascina il bordo.
+- Intestazione e piè di pagina: doppio clic in cima o in fondo al foglio
+
+FOGLI
+- Le formule si scrivono in italiano: =SOMMA(A1:A5)  =SE(A1>0;"si";"no")
+  Nella barra della formula le vedrai poi con il nome inglese (SUM, IF): è normale.
+- Numeri: 1.200,50 oppure 3,00 € (digitati nella cella)
+- Stampa / PDF: anteprima con orientamento, scala, margini e griglia
+
+LIMITI DI QUESTA VERSIONE
+- File .xls e .ods: si aprono con valori, formule e unioni, senza colori e bordi.
+  Si salvano come .xlsx (l'originale resta com'è).
+- File Excel con grafici, immagini, pivot, macro, menu a discesa, commenti:
+  MyOffice avvisa e fa salvare una copia, perché quelle parti non le conserva.
+- .doc, .odt e .rtf si aprono ma si salvano come .docx (l'originale non cambia);
+  impaginazioni complesse possono risultare un po' diverse: controlla prima di salvare.
+
+DISINSTALLAZIONE
+Impostazioni > App > App installate > MyOffice > Disinstalla
