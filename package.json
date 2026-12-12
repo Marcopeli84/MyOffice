@@ -1,6 +1,6 @@
 {
   "name": "myoffice",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Scrittura e fogli di calcolo",
   "main": "src/main.js",
   "scripts": {
@@ -25,8 +25,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rxjs": "^7.8.2",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "fflate": "^0.8.3"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "productName": "MyOffice",
   "build": {
@@ -44,11 +43,18 @@
       "src/versioni.js",
       "src/icon.png",
       "src/out/**",
-      "package.json"
+      "package.json",
+      "src/font.js",
+      "src/elencofont.js",
+      "src/iconcine.js"
     ],
     "win": {
       "icon": "src/icon.ico",
       "target": "dir"
     }
+  },
+  "dependencies": {
+    "subset-font": "2.10.0",
+    "fflate": "^0.8.3"
   }
 }

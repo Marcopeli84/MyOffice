@@ -8,6 +8,7 @@ const casi = [
   ['documento', 'preventivo.docx', () => !!document.querySelector('.docx-page img')],
   ['vecchio-doc', 'lettera.doc', () => document.body.innerText.includes('Preventivo')],
   ['openoffice', 'lettera.odt', () => document.body.innerText.includes('Preventivo')],
+  ['caratteri', 'caratteri.docx', () => document.body.innerText.includes('Bahnschrift')],
   ['foglio', 'ordine.xlsx', () => window.__api?.getActiveWorkbook()?.getActiveSheet()?.getRange('E6').getDisplayValue() === '214,00 €'],
 ];
 (async () => {
@@ -20,6 +21,8 @@ const casi = [
     for (let i = 0; i < 120 && !ok; i++) { ok = await p.evaluate(pronto); if (!ok) await p.waitForTimeout(500); }
     await p.waitForTimeout(2000);
     await p.screenshot({ path: path.join(out, nome + '.png') });
+    // l'avviso "caratteri sostituiti" non deve comparire
+    if (ok && nome === 'caratteri') { await p.waitForTimeout(4000); ok = !(await p.evaluate(() => document.body.innerText.includes('non sono disponibili'))); }
     console.log(nome, '|', await p.title(), '|', ok ? 'OK' : 'NON CARICATO', errori.join('; '));
     if (ok && nome === 'documento') {
       await p.getByRole('button', { name: 'Crea PDF' }).first().click();

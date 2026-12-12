@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, protocol, net, Menu, session, shell
 const path = require('path'), fs = require('fs'), url = require('url');
 const { VECCHI, inDocx } = require('./converti');
 const { controlla } = require('./aggiorna');
+const { rispondi } = require('./font');
 const OUT = path.join(__dirname, 'out');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
@@ -111,6 +112,8 @@ else {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     protocol.handle('app', req => {
+      const { pathname } = new URL(req.url);
+      if (pathname.startsWith('/font/')) return rispondi(pathname);
       const p = path.normalize(path.join(OUT, decodeURIComponent(new URL(req.url).pathname)));
       if (!p.startsWith(OUT)) return new Response('', { status: 403 });
       return net.fetch(url.pathToFileURL(p).toString());

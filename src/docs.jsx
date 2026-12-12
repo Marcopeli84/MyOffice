@@ -2,13 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DocxEditor, useFonts } from '@docx-editor.dev/react';
 import { packagedFonts } from '@docx-editor.dev/fonts';
+import { customFonts } from '@docx-editor.dev/core';
+import { BAHNSCHRIFT, STRETTO } from './elencofont';
+
+const sistema = customFonts({ onFailure: () => {}, sources: [...Object.keys(BAHNSCHRIFT), STRETTO].flatMap(family => [0, 1, 2, 3].map(n => ({
+  family, weight: n & 1 ? 700 : 400, style: n & 2 ? 'italic' : 'normal', url: `app://app/font/${encodeURIComponent(family)}/${n & 1}${n >> 1}.ttf` }))) });
 import it from '@docx-editor.dev/i18n/it';
 import '@docx-editor.dev/core/styles/editor.css';
 import './common.css';
 import { SizeBox } from './sizebox.jsx';
 
 function App() {
-  const fonts = useFonts(packagedFonts());
+  const fonts = useFonts(packagedFonts(), sistema);
   const ref = useRef(null);
   const [file, setFile] = useState(null);
   const name = useRef('Senza nome');

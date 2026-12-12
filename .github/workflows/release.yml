@@ -51,6 +51,7 @@ jobs:
         name: Costruisci
         run: |
           node test/versioni.test.js
+          node test/iconcine.test.js
           npm run build
           npm run dist
       - if: steps.v.outputs.nuova == 'si'

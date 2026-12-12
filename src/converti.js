@@ -1,6 +1,7 @@
 // .doc, .odt e .rtf: conversione in .docx con il motore LibreOffice incluso (l'originale non viene toccato)
 const { app } = require('electron');
 const { execFile } = require('child_process');
+const { sistema } = require('./iconcine');
 const path = require('path'), fs = require('fs'), url = require('url');
 
 const motore = () => [
@@ -19,7 +20,7 @@ async function converti(file) {
       '--convert-to', 'docx:MS Word 2007 XML', '--outdir', dir, file], { timeout: 120000, windowsHide: true }, e => e ? no(e) : ok()));
     const out = path.join(dir, path.basename(file, path.extname(file)) + '.docx');
     if (!fs.existsSync(out)) throw new Error('Non riesco a leggere questo file (protetto da password o danneggiato?).');
-    return fs.readFileSync(out);
+    return sistema(fs.readFileSync(out));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
