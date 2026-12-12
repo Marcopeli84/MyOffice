@@ -50,6 +50,7 @@ jobs:
       - if: steps.v.outputs.nuova == 'si'
         name: Costruisci
         run: |
+          node test/versioni.test.js
           npm run build
           npm run dist
       - if: steps.v.outputs.nuova == 'si'
@@ -62,6 +63,8 @@ jobs:
             if (-not (Test-Path "HKCU:\Software\Classes\MyOffice.$e\shell\open\command")) { throw "Manca l'associazione .$e" }
           }
           choco uninstall libreoffice-fresh -y --no-progress
+          # l'aggiornamento piccolo deve lasciare il programma completo e funzionante
+          Start-Process dist\MyOffice-Aggiorna.exe -ArgumentList '/S' -Wait
           node test/prova-windows.js
       - if: always() && steps.v.outputs.nuova == 'si'
         uses: actions/upload-artifact@v4
@@ -74,4 +77,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v${{ steps.v.outputs.v }}" dist/MyOffice-Installa.exe --title "MyOffice ${{ steps.v.outputs.v }}" --notes-file NOVITA.md --target "$GITHUB_SHA"
+        run: gh release create "v${{ steps.v.outputs.v }}" dist/MyOffice-Installa.exe dist/MyOffice-Aggiorna.exe --title "MyOffice ${{ steps.v.outputs.v }}" --notes-file NOVITA.md --target "$GITHUB_SHA"

@@ -1,8 +1,13 @@
 Unicode true
 !include "MUI2.nsh"
 !include "versione.nsh"
+!include "FileFunc.nsh"
 Name "MyOffice"
+!ifdef AGGIORNA
+OutFile "..\dist\MyOffice-Aggiorna.exe"
+!else
 OutFile "..\dist\MyOffice-Installa.exe"
+!endif
 InstallDir "$LOCALAPPDATA\Programs\MyOffice"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -30,6 +35,15 @@ VIAddVersionKey /LANG=1040 "LegalCopyright" "Giovannini Arredamenti"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Italian"
 
+; dopo un aggiornamento automatico riapre il programma
+Function .onInstSuccess
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/RIAVVIA" $1
+  IfErrors +2
+  Exec '"$INSTDIR\MyOffice.exe"'
+FunctionEnd
+
 Function OpenDefaults
   ExecShell "open" "ms-settings:defaultapps?registeredAppUser=MyOffice"
 FunctionEnd
@@ -47,11 +61,27 @@ FunctionEnd
 !macroend
 
 Section
+  ; se MyOffice si sta ancora chiudendo (aggiornamento), aspetta fino a 30 secondi
+  StrCpy $0 0
+attesa:
+  ClearErrors
+  Delete "$INSTDIR\MyOffice.exe"
+  IfErrors 0 libero
+  IntOp $0 $0 + 1
+  IntCmp $0 60 0 0 occupato
+  Sleep 500
+  Goto attesa
+occupato:
+  MessageBox MB_OK|MB_ICONEXCLAMATION "Chiudi MyOffice e riprova." /SD IDOK
+  Abort
+libero:
   SetOutPath "$INSTDIR"
   File /r "..\dist\win-unpacked\*.*"
   File "..\src\icon.ico"
   ; motore di conversione per .doc, .odt, .rtf (preparato dalla build)
+!ifndef AGGIORNA
   File /nonfatal /r "..\convertitore"
+!endif
   CreateShortcut "$DESKTOP\MyOffice.lnk" "$INSTDIR\MyOffice.exe" "" "$INSTDIR\icon.ico"
   CreateShortcut "$SMPROGRAMS\MyOffice.lnk" "$INSTDIR\MyOffice.exe" "" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${CAPS}" "ApplicationName" "MyOffice"

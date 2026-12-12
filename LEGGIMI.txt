@@ -1,4 +1,4 @@
-MyOffice 0.1 - Giovannini Arredamenti
+MyOffice - Giovannini Arredamenti
 
 INSTALLAZIONE
 1. Doppio clic su MyOffice-Installa.exe
@@ -35,3 +35,6 @@ LIMITI DI QUESTA VERSIONE
 
 DISINSTALLAZIONE
 Impostazioni > App > App installate > MyOffice > Disinstalla
+
+AGGIORNAMENTI
+All'avvio, se c'è una versione nuova, MyOffice chiede se installarla.

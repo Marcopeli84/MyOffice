@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog, protocol, net, Menu, session, shell } = require('electron');
 const path = require('path'), fs = require('fs'), url = require('url');
 const { VECCHI, inDocx } = require('./converti');
+const { controlla } = require('./aggiorna');
 const OUT = path.join(__dirname, 'out');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
@@ -121,6 +122,7 @@ else {
     session.defaultSession.setSpellCheckerLanguages(['it-IT']);
     const files = argFiles(process.argv, process.cwd());
     if (!files.length || !files.map(openFile).some(Boolean)) open('home');
+    setTimeout(controlla, 3000);
   });
   app.on('window-all-closed', () => app.quit());
 }
